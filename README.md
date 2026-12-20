@@ -1,31 +1,50 @@
+![Project Poster](poster.jpg)
+
 # Retail Sales Forecasting
 
-A machine learning and time-series regression solution for predicting retail demand, inventory optimization, and sales volume.
+Daily retail sales forecasting with gradient boosting over lag and calendar
+features, backtested on a held-out 90-day window, with a recursive 90-day
+future forecast.
 
-## Problem Statement
-Accurately predicting retail sales helps businesses minimize stockouts, reduce inventory carrying costs, and optimize staffing schedules. This project builds a multi-featured time-series regression pipeline combining historical trend analysis with seasonal lag factors.
+Built by **Syed Hammad Ali** — Artificial Intelligence Engineer
+([LinkedIn](https://www.linkedin.com/in/syed-hammad-ali-shah-620286417))
 
-## Features Engineered
-- **Temporal Features:** Day of week, month, quarter, weekend indicators, and holiday proximity.
-- **Lag Variables:** Historical sales at $t-1$, $t-7$, and $t-30$ days.
-- **Rolling Windows:** 7-day and 30-day rolling moving averages and standard deviations.
-- **Promotional Effects:** Promotional discount flag and store size interaction terms.
+## Data
+3 years (1,095 days) of seeded synthetic daily sales generated in
+`src/forecast.py`: upward trend + weekly seasonality (weekend uplift) +
+yearly seasonality + promotions + noise. Saved to `retail_sales.csv`.
 
-## Models Evaluated
-1. **Linear Regression (Baseline):** Fast, interpretable benchmark.
-2. **Ridge & Lasso Regression:** Regularized linear models preventing overfitting on correlated lag features.
-3. **Random Forest Regressor:** Captures non-linear promotional spikes and seasonal interactions.
+## Method
+`HistGradientBoostingRegressor` with features: day of week, month, day of
+year, weekend flag, time index, lags (1/7/14/28 days) and rolling means
+(7/28 days). Backtest = train on all but the last 90 days, predict those
+90 days. Future forecast is recursive (each predicted day feeds the lags).
 
-## Installation & Running
+## Results (actual run)
+
+| Metric | Value |
+|---|---|
+| Backtest MAE | 92.62 |
+| Backtest RMSE | 143.92 |
+| Backtest MAPE | **4.93%** |
+| Forecast mean daily sales (next 90 days) | 2,000.79 |
+| Forecast total (next 90 days) | 180,071.50 |
+
+![Forecast chart](forecast.png)
+
+Machine-readable results: [`metrics.json`](metrics.json) ·
+Daily forecast: [`forecast_next_90_days.csv`](forecast_next_90_days.csv)
+
+## Run
+
 ```bash
-git clone https://github.com/syedhammad1014/Retail-Sales-Forecasting.git
-cd Retail-Sales-Forecasting
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python forecast.py
+python src/forecast.py
 ```
 
-## Technologies
-- **Python 3.10+**
-- **Scikit-learn**
-- **Pandas & NumPy**
-- **Matplotlib**
+## Tech stack
+Python · Scikit-learn · Pandas · NumPy · Matplotlib
+
+## License
+MIT

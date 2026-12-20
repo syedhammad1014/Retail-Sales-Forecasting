@@ -1,0 +1,16 @@
+{
+  "model": "HistGradientBoostingRegressor with lag/calendar features",
+  "data_days": 1095,
+  "backtest_days": 90,
+  "backtest": {
+    "MAE": 92.62,
+    "RMSE": 143.92,
+    "MAPE_percent": 4.93
+  },
+  "forecast_next_90_days": {
+    "mean_daily_sales": 2000.79,
+    "total": 180071.5,
+    "first_day": "2025-12-31",
+    "last_day": "2026-03-30"
+  }
+}
